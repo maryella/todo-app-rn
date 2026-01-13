@@ -19,13 +19,17 @@ export default function ProgressStats() {
   return (
     <LinearGradient colors={colors.gradients.surface} style={styles.section}>
       <Text style={styles.sectionTitle}>Progress Stats</Text>
+
       <View style={styles.statsContainer}>
         <LinearGradient
           colors={colors.gradients.background}
           style={[styles.statCard, { borderLeftColor: colors.primary }]}
         >
           <View style={styles.statIconContainer}>
-            <LinearGradient colors={colors.gradients.primary}>
+            <LinearGradient
+              colors={colors.gradients.primary}
+              style={styles.statIcon}
+            >
               <Ionicons name="list" size={20} color="#fff" />
             </LinearGradient>
           </View>
@@ -40,7 +44,10 @@ export default function ProgressStats() {
           style={[styles.statCard, { borderLeftColor: colors.success }]}
         >
           <View style={styles.statIconContainer}>
-            <LinearGradient colors={colors.gradients.success}>
+            <LinearGradient
+              colors={colors.gradients.success}
+              style={styles.statIcon}
+            >
               <Ionicons name="checkmark-circle" size={20} color="#fff" />
             </LinearGradient>
           </View>
@@ -55,7 +62,10 @@ export default function ProgressStats() {
           style={[styles.statCard, { borderLeftColor: colors.warning }]}
         >
           <View style={styles.statIconContainer}>
-            <LinearGradient colors={colors.gradients.warning}>
+            <LinearGradient
+              colors={colors.gradients.warning}
+              style={styles.statIcon}
+            >
               <Ionicons name="time" size={20} color="#fff" />
             </LinearGradient>
           </View>
