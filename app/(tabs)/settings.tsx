@@ -1,4 +1,5 @@
 import { createSettingsStyles } from "@/assets/styles/settings.styles";
+import Preferences from "@/components/Preferences";
 import ProgressStats from "@/components/ProgessStats";
 import useTheme from "@/hooks/useTheme";
 import { Ionicons } from "@expo/vector-icons";
@@ -7,7 +8,7 @@ import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Settings() {
-  const { colors, isDarkMode, toggleDarkMode } = useTheme();
+  const { colors } = useTheme();
   const styles = createSettingsStyles(colors);
 
   return (
@@ -33,6 +34,7 @@ export default function Settings() {
           showsVerticalScrollIndicator={false}
         >
           <ProgressStats />
+          <Preferences />
         </ScrollView>
       </SafeAreaView>
     </LinearGradient>
