@@ -32,6 +32,24 @@ export default function Index() {
     }
   }
 
+  async function handleDeleteTodo(id: Id<"todos">) {
+    Alert.alert("Delete Todo", "Are you sure you want to delete this item?", [
+      { text: "Cancel", style: "cancel" },
+      {
+        text: "Delete",
+        style: "destructive",
+        onPress: async () => {
+          try {
+            await deleteTodo({ id });
+          } catch (error) {
+            console.log("Error deleting Todo", error);
+            Alert.alert("Error deleting Todo");
+          }
+        },
+      },
+    ]);
+  }
+
   if (isLoading) {
     return <LoadingSpinner />;
   }
@@ -48,7 +66,11 @@ export default function Index() {
         <FlatList
           data={todos}
           renderItem={({ item }) => (
-            <TodoItem item={item} handleToggleTodo={handleToggleTodo} />
+            <TodoItem
+              item={item}
+              handleToggleTodo={handleToggleTodo}
+              handleDeleteTodo={handleDeleteTodo}
+            />
           )}
           keyExtractor={(item) => item._id}
           style={styles.todoList}

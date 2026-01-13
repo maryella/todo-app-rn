@@ -9,11 +9,12 @@ type Todo = Doc<"todos">;
 
 export default function TodoItem({
   item,
-
+  handleDeleteTodo,
   handleToggleTodo,
 }: {
   item: Todo;
   handleToggleTodo: (id: Id<"todos">) => void;
+  handleDeleteTodo: (id: Id<"todos">) => void;
 }) {
   const { colors } = useTheme();
   const styles = createHomeStyles(colors);
@@ -73,6 +74,17 @@ export default function TodoItem({
                 style={styles.actionButton}
               >
                 <Ionicons name="pencil" size={14} color="#fff" />
+              </LinearGradient>
+            </Pressable>
+            <Pressable
+              onPress={() => handleDeleteTodo(item._id)}
+              style={({ pressed }) => [pressed ? { opacity: 0.8 } : {}]}
+            >
+              <LinearGradient
+                colors={colors.gradients.danger}
+                style={styles.actionButton}
+              >
+                <Ionicons name="trash" size={14} color="#fff" />
               </LinearGradient>
             </Pressable>
           </View>
