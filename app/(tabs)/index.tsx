@@ -1,24 +1,16 @@
 import { createHomeStyles } from "@/assets/styles/home.styles";
+import EmptyState from "@/components/EmptyState";
 import Header from "@/components/Header";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import TodoInput from "@/components/TodoInput";
+import TodoItem from "@/components/TodoItem";
 import { api } from "@/convex/_generated/api";
-import { Doc, Id } from "@/convex/_generated/dataModel";
+import { Id } from "@/convex/_generated/dataModel";
 import useTheme from "@/hooks/useTheme";
-import { Ionicons } from "@expo/vector-icons";
 import { useMutation, useQuery } from "convex/react";
 import { LinearGradient } from "expo-linear-gradient";
-import {
-  Alert,
-  FlatList,
-  Pressable,
-  StatusBar,
-  Text,
-  View,
-} from "react-native";
+import { Alert, FlatList, Pressable, StatusBar, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-
-type Todo = Doc<"todos">;
 
 export default function Index() {
   const { colors, toggleDarkMode } = useTheme();
@@ -27,69 +19,17 @@ export default function Index() {
   const todos = useQuery(api.todos.getTodos);
   const isLoading = todos === undefined;
   const clearAllTodos = useMutation(api.todos.deleteAllTodos);
-
   const toggleTodo = useMutation(api.todos.toggleTodo);
+  const editTodo = useMutation(api.todos.editTodo);
+  const deleteTodo = useMutation(api.todos.deleteTodo);
 
   async function handleToggleTodo(id: Id<"todos">) {
     try {
       await toggleTodo({ id });
     } catch (error) {
       console.log("Error toggling Todo", error);
-      Alert.alert("Error updated Todo");
+      Alert.alert("Error toggling Todo");
     }
-  }
-
-  function renderTodoItem({ item }: { item: Todo }) {
-    return (
-      <View style={styles.todoItemWrapper}>
-        <LinearGradient
-          colors={colors.gradients.surface}
-          style={styles.todoItem}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-        >
-          <Pressable
-            style={({ pressed }) => [
-              { opacity: pressed ? 0.7 : 1, margin: 2 },
-              styles.checkbox,
-            ]}
-            onPress={() => handleToggleTodo(item._id)}
-          >
-            <LinearGradient
-              colors={
-                item.isCompleted
-                  ? colors.gradients.success
-                  : colors.gradients.muted
-              }
-              style={[
-                styles.checkboxInner,
-                {
-                  borderColor: item.isCompleted ? "transparent" : colors.border,
-                },
-              ]}
-            >
-              {item.isCompleted && (
-                <Ionicons name="checkmark" size={18} color="#fff" />
-              )}
-            </LinearGradient>
-          </Pressable>
-          <View style={styles.todoTextContainer}>
-            <Text
-              style={[
-                styles.todoText,
-                item.isCompleted && {
-                  textDecorationLine: "line-through",
-                  color: colors.textMuted,
-                  opacity: 0.6,
-                },
-              ]}
-            >
-              {item.text}
-            </Text>
-          </View>
-        </LinearGradient>
-      </View>
-    );
   }
 
   if (isLoading) {
@@ -107,10 +47,13 @@ export default function Index() {
         <TodoInput />
         <FlatList
           data={todos}
-          renderItem={renderTodoItem}
+          renderItem={({ item }) => (
+            <TodoItem item={item} handleToggleTodo={handleToggleTodo} />
+          )}
           keyExtractor={(item) => item._id}
           style={styles.todoList}
           contentContainerStyle={styles.todoListContent}
+          ListEmptyComponent={<EmptyState />}
         />
         <Pressable onPress={toggleDarkMode}>
           <Text>toggle mode0</Text>
