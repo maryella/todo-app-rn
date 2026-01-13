@@ -3,7 +3,7 @@ import EmptyState from "@/components/EmptyState";
 import Header from "@/components/Header";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import TodoInput from "@/components/TodoInput";
-import TodoItem from "@/components/TodoItem";
+import TodoItem, { Todo } from "@/components/TodoItem";
 import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
 import useTheme from "@/hooks/useTheme";
@@ -20,7 +20,7 @@ export default function Index() {
   const isLoading = todos === undefined;
   const clearAllTodos = useMutation(api.todos.deleteAllTodos);
   const toggleTodo = useMutation(api.todos.toggleTodo);
-  const editTodo = useMutation(api.todos.editTodo);
+  const updateTodo = useMutation(api.todos.editTodo);
   const deleteTodo = useMutation(api.todos.deleteTodo);
 
   async function handleToggleTodo(id: Id<"todos">) {
@@ -50,6 +50,15 @@ export default function Index() {
     ]);
   }
 
+  async function saveEditTodoText(todo: Todo) {
+    try {
+      await updateTodo({ text: todo.text, id: todo._id });
+    } catch (error) {
+      console.log("Error updating Todo text", error);
+      Alert.alert("Error updating Todo text");
+    }
+  }
+
   if (isLoading) {
     return <LoadingSpinner />;
   }
@@ -70,6 +79,7 @@ export default function Index() {
               item={item}
               handleToggleTodo={handleToggleTodo}
               handleDeleteTodo={handleDeleteTodo}
+              saveEditTodoText={saveEditTodoText}
             />
           )}
           keyExtractor={(item) => item._id}
