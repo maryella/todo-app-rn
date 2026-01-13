@@ -1,6 +1,7 @@
 import { createSettingsStyles } from "@/assets/styles/settings.styles";
 import Preferences from "@/components/Preferences";
 import ProgressStats from "@/components/ProgessStats";
+import Reset from "@/components/Reset";
 import useTheme from "@/hooks/useTheme";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
@@ -35,6 +36,7 @@ export default function Settings() {
         >
           <ProgressStats />
           <Preferences />
+          <Reset />
         </ScrollView>
       </SafeAreaView>
     </LinearGradient>
